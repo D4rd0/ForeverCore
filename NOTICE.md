@@ -130,9 +130,8 @@ redistributing. Source files of the module do not carry per-file headers; this n
 
 As stated under "Licence of each part" above, Karrz's own work in the bot module is licensed GPL-2.0-or-later, while files derived from agatho's PlayerbotV2, ike3/cmangos playerbots or VMaNGOS keep those projects' GPL-2.0 terms.
 
-### Files that are Karrz's own work (please correct)
+### Files that are Karrz's own work
 
-Best guess from source comments and tests; please move, add or remove files freely.
 
 ```
 src/modules/PlayerbotV2/Bot/Dungeon/TankStill.h
