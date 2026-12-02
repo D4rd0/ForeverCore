@@ -214,3 +214,11 @@ tests/game/ClassicTownGather.cpp
 tests/game/ClassicWorldPvp.cpp
 tests/game/PetStayCommand.cpp
 ```
+
+### Files with other contributors who agreed to GPL-2.0-or-later
+
+```
+src/modules/PlayerbotV2/Fleet/InstanceGroupCap.h: Karrz and Tempritscher (OxideGer), agreed 2026-12-03
+```
+
+Tempritscher's contributions stay credited to him under the username Tempritscher.
