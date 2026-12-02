@@ -132,7 +132,6 @@ As stated under "Licence of each part" above, Karrz's own work in the bot module
 
 ### Files that are Karrz's own work
 
-
 ```
 src/modules/PlayerbotV2/Bot/Dungeon/TankStill.h
 src/modules/PlayerbotV2/Bot/Gear/RaidEnchants.cpp
