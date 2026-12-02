@@ -1838,6 +1838,9 @@ bool ScriptMgr::OnAreaTrigger(Player* player, AreaTriggerEntry const* trigger, b
     ASSERT(player);
     ASSERT(trigger);
 
+    // Also for triggers without an areatrigger_scripts row: AreaTriggerScript below only knows the trigger's own script.
+    FOREACH_SCRIPT(PlayerScript)->OnAreaTrigger(player, trigger, entered);
+
     GET_SCRIPT_RET(AreaTriggerScript, sObjectMgr->GetAreaTriggerScriptId(trigger->ID), tmpscript, false);
     return entered ? tmpscript->OnTrigger(player, trigger) : tmpscript->OnExit(player, trigger);
 }
@@ -3418,6 +3421,10 @@ void PlayerScript::OnGroupFinderSearch(Player* /*searcher*/)
 }
 
 void PlayerScript::OnLfgProposal(Player* /*player*/, uint32 /*proposalId*/)
+{
+}
+
+void PlayerScript::OnAreaTrigger(Player* /*player*/, AreaTriggerEntry const* /*trigger*/, bool /*entered*/)
 {
 }
 
