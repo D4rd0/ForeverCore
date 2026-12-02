@@ -127,6 +127,7 @@
 #include "ReputationMgr.h"
 #include "RestMgr.h"
 #include "Scenario.h"
+#include "ScriptMgr.h"
 #include "SkillDiscovery.h"
 #include "SocialMgr.h"
 #include "Spell.h"
@@ -12700,6 +12701,9 @@ Item* Player::StoreNewItem(ItemPosCountVec const& pos, uint32 itemId, bool updat
         // (the last arrows sold, mailed or destroyed instead of shot), and then new ammo was never picked up until a relog.
         if (item->GetTemplate()->GetClass() == ITEM_CLASS_PROJECTILE && (!GetAmmoId() || !HasItemCount(GetAmmoId())))
             AutoSelectAmmo();
+
+        if (!IsLoading())
+            sScriptMgr->OnPlayerItemAdd(this, item);
     }
 
     return item;
@@ -12841,6 +12845,12 @@ Item* Player::EquipNewItem(uint16 pos, uint32 item, ItemContext context, bool up
         UpdateCriteria(CriteriaType::ObtainAnyItem, item, 1);
         Item* equippedItem = EquipItem(pos, pItem, update);
         ItemAddedQuestCheck(item, 1);
+
+        // A new item equipped straight from the vendor, quest reward or character bank does not pass through
+        // StoreNewItem, so report it here as well
+        if (equippedItem && !IsLoading())
+            sScriptMgr->OnPlayerItemAdd(this, equippedItem);
+
         return equippedItem;
     }
 
@@ -12973,6 +12983,10 @@ Item* Player::EquipItem(uint16 pos, Item* pItem, bool update)
     UpdateCriteria(CriteriaType::EquipItemInSlot, slot, pItem->GetEntry());
 
     UpdateAverageItemLevelEquipped();
+
+    // Bags and profession gear are equipped through this function too, but the unequip hooks cover equipment slots only
+    if (!IsLoading() && slot < EQUIPMENT_SLOT_END)
+        sScriptMgr->OnPlayerItemEquip(this, pItem, bag, slot);
 
     return pItem;
 }
@@ -13344,6 +13358,9 @@ void Player::RemoveItem(uint8 bag, uint8 slot, bool update)
                 SetVisibleItemSlot(slot, nullptr);
                 if (slot == EQUIPMENT_SLOT_MAINHAND || slot == EQUIPMENT_SLOT_OFFHAND)
                     CheckTitanGripPenalty();
+
+                if (!IsLoading())
+                    sScriptMgr->OnPlayerItemUnequip(this, pItem, bag, slot);
             }
         }
         else if (Bag* pBag = GetBagByPos(bag))
@@ -13407,6 +13424,9 @@ void Player::MoveItemToInventory(ItemPosCountVec const& dest, Item* pItem, bool 
     // update quest counters
     ItemAddedQuestCheck(itemId, count);
     UpdateCriteria(CriteriaType::ObtainAnyItem, itemId, count);
+
+    // pItem can already be deleted after a stack merge, so report the stack it was stored in
+    sScriptMgr->OnPlayerItemAdd(this, pLastItem);
 }
 
 void Player::DestroyItem(uint8 bag, uint8 slot, bool update)
@@ -13481,6 +13501,10 @@ void Player::DestroyItem(uint8 bag, uint8 slot, bool update)
             }
 
             m_items[slot] = nullptr;
+
+            // Report once the slot is empty, as RemoveItem does; the item itself is deleted further below
+            if (!IsLoading() && slot < EQUIPMENT_SLOT_END)
+                sScriptMgr->OnPlayerItemUnequip(this, pItem, bag, slot);
         }
         else if (Bag* pBag = GetBagByPos(bag))
             pBag->RemoveItem(slot, update);

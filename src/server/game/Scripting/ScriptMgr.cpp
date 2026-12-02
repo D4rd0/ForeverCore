@@ -2347,6 +2347,21 @@ void ScriptMgr::OnPlayerLfgProposal(Player* player, uint32 proposalId)
     FOREACH_SCRIPT(PlayerScript)->OnLfgProposal(player, proposalId);
 }
 
+void ScriptMgr::OnPlayerItemEquip(Player* player, Item* item, uint8 bag, uint8 slot)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnItemEquip(player, item, bag, slot);
+}
+
+void ScriptMgr::OnPlayerItemUnequip(Player* player, Item* item, uint8 bag, uint8 slot)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnItemUnequip(player, item, bag, slot);
+}
+
+void ScriptMgr::OnPlayerItemAdd(Player* player, Item* item)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnItemAdd(player, item);
+}
+
 void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier)
 {
     ASSERT(choice);
@@ -3418,6 +3433,18 @@ void PlayerScript::OnGroupFinderSearch(Player* /*searcher*/)
 }
 
 void PlayerScript::OnLfgProposal(Player* /*player*/, uint32 /*proposalId*/)
+{
+}
+
+void PlayerScript::OnItemEquip(Player* /*player*/, Item* /*item*/, uint8 /*bag*/, uint8 /*slot*/)
+{
+}
+
+void PlayerScript::OnItemUnequip(Player* /*player*/, Item* /*item*/, uint8 /*bag*/, uint8 /*slot*/)
+{
+}
+
+void PlayerScript::OnItemAdd(Player* /*player*/, Item* /*item*/)
 {
 }
 
