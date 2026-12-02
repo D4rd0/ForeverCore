@@ -293,6 +293,15 @@ class TC_GAME_API WorldScript : public ScriptObject
         // full command path, e.g. "reload config", "reload creature_template", "reload all quest".
         // Lets modules refresh what they cached from the reloaded config or tables.
         virtual void OnAfterReload(std::string_view command);
+
+        // Called after a game event (game_event table) started, once its spawns, quests, vendors and SmartAI scripts
+        // were applied (world thread). Do not kill, despawn, delete, remove from the world or end combat inside the
+        // hook; defer it to the next update, the same rule as the AllCreatureScript hooks.
+        virtual void OnGameEventStart(uint16 eventId);
+
+        // Called after a game event stopped, once all of it was removed again (world thread). Same handler rule as
+        // OnGameEventStart: do not kill, despawn, delete, remove from the world or end combat inside the hook.
+        virtual void OnGameEventStop(uint16 eventId);
 };
 
 class TC_GAME_API FormulaScript : public ScriptObject
@@ -1309,6 +1318,8 @@ class TC_GAME_API ScriptMgr
         void OnShutdown();
         bool CanCreateBattleground(uint32 battlemasterListId, uint8 bracketId);
         void OnAfterReload(std::string_view command);
+        void OnGameEventStart(uint16 eventId);
+        void OnGameEventStop(uint16 eventId);
 
     public: /* FormulaScript */
 
