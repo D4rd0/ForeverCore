@@ -2356,6 +2356,17 @@ void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, Play
     tmpscript->OnResponse(object, player, choice, response, clientIdentifier);
 }
 
+InventoryResult ScriptMgr::OnPlayerCanUseItem(Player const* player, ItemTemplate const* proto)
+{
+    FOR_SCRIPTS_RET(PlayerScript, itr, end, EQUIP_ERR_OK)
+    {
+        InventoryResult result = itr->second->OnCanUseItem(player, proto);
+        if (result != EQUIP_ERR_OK)
+            return result;
+    }
+    return EQUIP_ERR_OK;
+}
+
 // Account
 void ScriptMgr::OnAccountLogin(uint32 accountId)
 {
@@ -3419,6 +3430,11 @@ void PlayerScript::OnGroupFinderSearch(Player* /*searcher*/)
 
 void PlayerScript::OnLfgProposal(Player* /*player*/, uint32 /*proposalId*/)
 {
+}
+
+InventoryResult PlayerScript::OnCanUseItem(Player const* /*player*/, ItemTemplate const* /*proto*/)
+{
+    return EQUIP_ERR_OK;
 }
 
 AccountScript::AccountScript(char const* name) noexcept

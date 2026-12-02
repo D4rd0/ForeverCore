@@ -127,6 +127,7 @@
 #include "ReputationMgr.h"
 #include "RestMgr.h"
 #include "Scenario.h"
+#include "ScriptMgr.h"
 #include "SkillDiscovery.h"
 #include "SocialMgr.h"
 #include "Spell.h"
@@ -12576,7 +12577,11 @@ InventoryResult Player::CanUseItem(ItemTemplate const* proto, bool skipRequiredL
         if (ChrSpecialization(artifact->ChrSpecializationID) != GetPrimarySpecialization())
             return EQUIP_ERR_CANT_USE_ITEM;
 
-    return EQUIP_ERR_OK;
+    // A load can check items that are already equipped; a refusal there would mail the item away (_LoadInventory)
+    if (IsLoading())
+        return EQUIP_ERR_OK;
+
+    return sScriptMgr->OnPlayerCanUseItem(this, proto);
 }
 
 InventoryResult Player::CanRollNeedForItem(ItemTemplate const* proto, Map const* map, bool restrictOnlyLfg) const
