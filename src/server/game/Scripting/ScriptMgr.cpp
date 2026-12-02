@@ -2347,6 +2347,17 @@ void ScriptMgr::OnPlayerLfgProposal(Player* player, uint32 proposalId)
     FOREACH_SCRIPT(PlayerScript)->OnLfgProposal(player, proposalId);
 }
 
+void ScriptMgr::OnPlayerTradeCompleted(Player* player, Player* trader)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnTradeCompleted(player, trader);
+}
+
+void ScriptMgr::OnPlayerMailSent(Player* player, ObjectGuid receiverGuid, ObjectGuid mailbox, std::string const& subject,
+    std::string const& body, uint64 money, uint64 cod, bool hasItems)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnMailSent(player, receiverGuid, mailbox, subject, body, money, cod, hasItems);
+}
+
 void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier)
 {
     ASSERT(choice);
@@ -3418,6 +3429,15 @@ void PlayerScript::OnGroupFinderSearch(Player* /*searcher*/)
 }
 
 void PlayerScript::OnLfgProposal(Player* /*player*/, uint32 /*proposalId*/)
+{
+}
+
+void PlayerScript::OnTradeCompleted(Player* /*player*/, Player* /*trader*/)
+{
+}
+
+void PlayerScript::OnMailSent(Player* /*player*/, ObjectGuid /*receiverGuid*/, ObjectGuid /*mailbox*/, std::string const& /*subject*/,
+    std::string const& /*body*/, uint64 /*money*/, uint64 /*cod*/, bool /*hasItems*/)
 {
 }
 
