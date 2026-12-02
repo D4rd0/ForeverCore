@@ -127,6 +127,7 @@
 #include "ReputationMgr.h"
 #include "RestMgr.h"
 #include "Scenario.h"
+#include "ScriptMgr.h"
 #include "SkillDiscovery.h"
 #include "SocialMgr.h"
 #include "Spell.h"
@@ -697,6 +698,8 @@ uint32 Player::EnvironmentalDamage(EnviromentalDamage type, uint32 damage)
         }
 
         UpdateCriteria(CriteriaType::DieFromEnviromentalDamage, 1, type);
+
+        sScriptMgr->OnPlayerEnvironmentalDeath(this, uint8(type));
     }
 
     return final_damage;
@@ -4882,6 +4885,8 @@ void Player::ResurrectPlayer(float restore_percent, bool applySickness)
     // in the 1.60 data), so RemoveAllAurasOnDeath removed it and nothing cast it again until the item was re-equipped. Every raider
     // who died once was then open to Shadow Flame's burn 22682 with the cloak still on (BWL Nefarian, dev realm 2026-11-13).
     CastAllEquipSpellsLostOnDeath();
+
+    sScriptMgr->OnPlayerResurrect(this);
 
     if (!applySickness)
         return;
@@ -28908,6 +28913,8 @@ void Player::AtEnterCombat()
     Unit::AtEnterCombat();
     if (GetCombatManager().HasPvPCombat())
         EnablePvpRules(true);
+
+    sScriptMgr->OnPlayerEnterCombat(this, GetCombatManager().GetAnyTarget());
 }
 
 void Player::AtExitCombat()
@@ -28924,6 +28931,8 @@ void Player::AtExitCombat()
         if (int32 const duration = int32(lingeringRage->GetAmount()); duration > 0)
             CastSpell(this, 1323965, CastSpellExtraArgs(TRIGGERED_FULL_MASK).AddSpellMod(SPELLVALUE_DURATION, duration));
     }
+
+    sScriptMgr->OnPlayerLeaveCombat(this);
 }
 
 float Player::GetBlockPercent(uint8 attackerLevel) const
