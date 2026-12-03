@@ -2386,6 +2386,11 @@ void ScriptMgr::OnPlayerMailSent(Player* player, ObjectGuid receiverGuid, Object
     FOREACH_SCRIPT(PlayerScript)->OnMailSent(player, receiverGuid, mailbox, subject, body, money, cod, hasItems);
 }
 
+void ScriptMgr::OnPlayerLootMoney(Player* player, uint64 amount)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnLootMoney(player, amount);
+}
+
 void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier)
 {
     ASSERT(choice);
@@ -3539,6 +3544,10 @@ void PlayerScript::OnMailSent(Player* /*player*/, ObjectGuid /*receiverGuid*/, O
 }
 
 void PlayerScript::OnAreaTrigger(Player* /*player*/, AreaTriggerEntry const* /*trigger*/, bool /*entered*/)
+{
+}
+
+void PlayerScript::OnLootMoney(Player* /*player*/, uint64 /*amount*/)
 {
 }
 

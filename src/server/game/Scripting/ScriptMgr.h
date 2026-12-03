@@ -1046,6 +1046,11 @@ class TC_GAME_API PlayerScript : public ScriptObject
         // handling (teleport, rest, quest exploration) unchanged. A handler must not kill, despawn, delete, remove from
         // the world or end combat synchronously; defer that to the next update.
         virtual void OnAreaTrigger(Player* player, AreaTriggerEntry const* trigger, bool entered);
+
+        // Called after a player received looted money, once for each group member that got a share. amount is the money
+        // added, in copper. Notify-only. Runs on the world thread, in the loot money opcode. A handler must not kill,
+        // despawn, delete, remove from the world or end combat synchronously; defer that to the next update.
+        virtual void OnLootMoney(Player* player, uint64 amount);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1563,6 +1568,7 @@ class TC_GAME_API ScriptMgr
         void OnPlayerItemEquip(Player* player, Item* item, uint8 bag, uint8 slot);
         void OnPlayerItemUnequip(Player* player, Item* item, uint8 bag, uint8 slot);
         void OnPlayerItemAdd(Player* player, Item* item);
+        void OnPlayerLootMoney(Player* player, uint64 amount);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
         void OnPlayerEnterCombat(Player* player, Unit* enemy);
         void OnPlayerLeaveCombat(Player* player);
