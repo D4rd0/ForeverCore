@@ -2396,6 +2396,11 @@ void ScriptMgr::OnPlayerQuestAbandon(Player* player, uint32 questId)
     FOREACH_SCRIPT(PlayerScript)->OnQuestAbandon(player, questId);
 }
 
+void ScriptMgr::OnPlayerLearnTalent(Player* player, uint32 talentId, uint32 spellId)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnLearnTalent(player, talentId, spellId);
+}
+
 void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier)
 {
     ASSERT(choice);
@@ -3557,6 +3562,10 @@ void PlayerScript::OnLootMoney(Player* /*player*/, uint64 /*amount*/)
 }
 
 void PlayerScript::OnQuestAbandon(Player* /*player*/, uint32 /*questId*/)
+{
+}
+
+void PlayerScript::OnLearnTalent(Player* /*player*/, uint32 /*talentId*/, uint32 /*spellId*/)
 {
 }
 

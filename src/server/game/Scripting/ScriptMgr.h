@@ -1056,6 +1056,11 @@ class TC_GAME_API PlayerScript : public ScriptObject
         // Notify-only. Runs on the world thread, in the quest log remove opcode. A handler must not kill, despawn,
         // delete, remove from the world or end combat synchronously; defer that to the next update.
         virtual void OnQuestAbandon(Player* player, uint32 questId);
+
+        // Called after a player learned a talent and its spell was learned as well. Notify-only. Runs on the world
+        // thread, in the talent opcode. A handler must not kill, despawn, delete, remove from the world or end combat
+        // synchronously; defer that to the next update.
+        virtual void OnLearnTalent(Player* player, uint32 talentId, uint32 spellId);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1575,6 +1580,7 @@ class TC_GAME_API ScriptMgr
         void OnPlayerItemAdd(Player* player, Item* item);
         void OnPlayerLootMoney(Player* player, uint64 amount);
         void OnPlayerQuestAbandon(Player* player, uint32 questId);
+        void OnPlayerLearnTalent(Player* player, uint32 talentId, uint32 spellId);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
         void OnPlayerEnterCombat(Player* player, Unit* enemy);
         void OnPlayerLeaveCombat(Player* player);
