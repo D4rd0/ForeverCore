@@ -1051,6 +1051,11 @@ class TC_GAME_API PlayerScript : public ScriptObject
         // added, in copper. Notify-only. Runs on the world thread, in the loot money opcode. A handler must not kill,
         // despawn, delete, remove from the world or end combat synchronously; defer that to the next update.
         virtual void OnLootMoney(Player* player, uint64 amount);
+
+        // Called after a player abandoned a quest from the quest log. Not called for quests the core removes itself.
+        // Notify-only. Runs on the world thread, in the quest log remove opcode. A handler must not kill, despawn,
+        // delete, remove from the world or end combat synchronously; defer that to the next update.
+        virtual void OnQuestAbandon(Player* player, uint32 questId);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1569,6 +1574,7 @@ class TC_GAME_API ScriptMgr
         void OnPlayerItemUnequip(Player* player, Item* item, uint8 bag, uint8 slot);
         void OnPlayerItemAdd(Player* player, Item* item);
         void OnPlayerLootMoney(Player* player, uint64 amount);
+        void OnPlayerQuestAbandon(Player* player, uint32 questId);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
         void OnPlayerEnterCombat(Player* player, Unit* enemy);
         void OnPlayerLeaveCombat(Player* player);

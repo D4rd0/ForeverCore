@@ -2391,6 +2391,11 @@ void ScriptMgr::OnPlayerLootMoney(Player* player, uint64 amount)
     FOREACH_SCRIPT(PlayerScript)->OnLootMoney(player, amount);
 }
 
+void ScriptMgr::OnPlayerQuestAbandon(Player* player, uint32 questId)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnQuestAbandon(player, questId);
+}
+
 void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier)
 {
     ASSERT(choice);
@@ -3548,6 +3553,10 @@ void PlayerScript::OnAreaTrigger(Player* /*player*/, AreaTriggerEntry const* /*t
 }
 
 void PlayerScript::OnLootMoney(Player* /*player*/, uint64 /*amount*/)
+{
+}
+
+void PlayerScript::OnQuestAbandon(Player* /*player*/, uint32 /*questId*/)
 {
 }
 
