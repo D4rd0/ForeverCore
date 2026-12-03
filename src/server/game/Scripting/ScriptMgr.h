@@ -1026,6 +1026,19 @@ class TC_GAME_API PlayerScript : public ScriptObject
         // bags or equipped straight from a vendor, quest reward or the character bank (world or map thread). Not for moves
         // inside the player's own inventory. item is the stack it ended up in.
         virtual void OnItemAdd(Player* player, Item* item);
+
+        // Called after a trade completed: both sides' items are in their new bags, the gold is with its new owner and
+        // both inventories were saved (world session update, once per trade). trader is the other player. Notify-only:
+        // the trade is complete either way. A handler must not kill, despawn, delete, remove from the world or end
+        // combat synchronously; defer that to the next update.
+        virtual void OnTradeCompleted(Player* player, Player* trader);
+
+        // Called after a player's mail was saved and is on its way to the recipient (world session update, also from
+        // the asynchronous mail count check). money and cod are in copper; hasItems says whether the mail carries
+        // attachments. Notify-only: the mail is sent either way. A handler must not kill, despawn, delete, remove from
+        // the world or end combat synchronously; defer that to the next update.
+        virtual void OnMailSent(Player* player, ObjectGuid receiverGuid, ObjectGuid mailbox, std::string const& subject,
+            std::string const& body, uint64 money, uint64 cod, bool hasItems);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1535,6 +1548,9 @@ class TC_GAME_API ScriptMgr
         void OnPlayerLeaveCombat(Player* player);
         void OnPlayerResurrect(Player* player);
         void OnPlayerEnvironmentalDeath(Player* player, uint8 type);
+        void OnPlayerTradeCompleted(Player* player, Player* trader);
+        void OnPlayerMailSent(Player* player, ObjectGuid receiverGuid, ObjectGuid mailbox, std::string const& subject,
+            std::string const& body, uint64 money, uint64 cod, bool hasItems);
 
     public: /* AccountScript */
 

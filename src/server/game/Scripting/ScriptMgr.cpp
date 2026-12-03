@@ -2372,6 +2372,17 @@ void ScriptMgr::OnPlayerItemAdd(Player* player, Item* item)
     FOREACH_SCRIPT(PlayerScript)->OnItemAdd(player, item);
 }
 
+void ScriptMgr::OnPlayerTradeCompleted(Player* player, Player* trader)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnTradeCompleted(player, trader);
+}
+
+void ScriptMgr::OnPlayerMailSent(Player* player, ObjectGuid receiverGuid, ObjectGuid mailbox, std::string const& subject,
+    std::string const& body, uint64 money, uint64 cod, bool hasItems)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnMailSent(player, receiverGuid, mailbox, subject, body, money, cod, hasItems);
+}
+
 void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier)
 {
     ASSERT(choice);
@@ -3499,6 +3510,15 @@ void PlayerScript::OnItemUnequip(Player* /*player*/, Item* /*item*/, uint8 /*bag
 }
 
 void PlayerScript::OnItemAdd(Player* /*player*/, Item* /*item*/)
+{
+}
+
+void PlayerScript::OnTradeCompleted(Player* /*player*/, Player* /*trader*/)
+{
+}
+
+void PlayerScript::OnMailSent(Player* /*player*/, ObjectGuid /*receiverGuid*/, ObjectGuid /*mailbox*/, std::string const& /*subject*/,
+    std::string const& /*body*/, uint64 /*money*/, uint64 /*cod*/, bool /*hasItems*/)
 {
 }
 
