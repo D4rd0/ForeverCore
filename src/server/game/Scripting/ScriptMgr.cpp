@@ -2416,6 +2416,11 @@ void ScriptMgr::OnPlayerDiscoverTaxi(Player* player, uint32 taxiNodeId)
     FOREACH_SCRIPT(PlayerScript)->OnDiscoverTaxi(player, taxiNodeId);
 }
 
+void ScriptMgr::OnPlayerEmote(Player* player, uint32 emote)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnEmote(player, emote);
+}
+
 void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier)
 {
     ASSERT(choice);
@@ -3593,6 +3598,10 @@ void PlayerScript::OnLearnSpell(Player* /*player*/, uint32 /*spellId*/)
 }
 
 void PlayerScript::OnDiscoverTaxi(Player* /*player*/, uint32 /*taxiNodeId*/)
+{
+}
+
+void PlayerScript::OnEmote(Player* /*player*/, uint32 /*emote*/)
 {
 }
 

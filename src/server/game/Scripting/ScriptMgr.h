@@ -1077,6 +1077,11 @@ class TC_GAME_API PlayerScript : public ScriptObject
         // change (world thread from the taxi opcodes and gossip, map thread from a spell). A handler must not kill,
         // despawn, delete, remove from the world or end combat synchronously; defer that to the next update.
         virtual void OnDiscoverTaxi(Player* player, uint32 taxiNodeId);
+
+        // Called after a text emote resolved to its animation emote (an Emote value), after OnTextEmote. Notify-only.
+        // Runs on the world thread, in the text emote opcode. A handler must not kill, despawn, delete, remove from
+        // the world or end combat synchronously; defer that to the next update.
+        virtual void OnEmote(Player* player, uint32 emote);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1600,6 +1605,7 @@ class TC_GAME_API ScriptMgr
         void OnPlayerSkillChange(Player* player, uint32 skillId, uint16 oldValue, uint16 newValue);
         void OnPlayerLearnSpell(Player* player, uint32 spellId);
         void OnPlayerDiscoverTaxi(Player* player, uint32 taxiNodeId);
+        void OnPlayerEmote(Player* player, uint32 emote);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
         void OnPlayerEnterCombat(Player* player, Unit* enemy);
         void OnPlayerLeaveCombat(Player* player);
