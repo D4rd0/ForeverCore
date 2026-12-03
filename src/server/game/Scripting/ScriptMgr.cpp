@@ -2347,6 +2347,11 @@ void ScriptMgr::OnPlayerLfgProposal(Player* player, uint32 proposalId)
     FOREACH_SCRIPT(PlayerScript)->OnLfgProposal(player, proposalId);
 }
 
+void ScriptMgr::OnPlayerLootMoney(Player* player, uint64 amount)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnLootMoney(player, amount);
+}
+
 void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier)
 {
     ASSERT(choice);
@@ -3418,6 +3423,10 @@ void PlayerScript::OnGroupFinderSearch(Player* /*searcher*/)
 }
 
 void PlayerScript::OnLfgProposal(Player* /*player*/, uint32 /*proposalId*/)
+{
+}
+
+void PlayerScript::OnLootMoney(Player* /*player*/, uint64 /*amount*/)
 {
 }
 

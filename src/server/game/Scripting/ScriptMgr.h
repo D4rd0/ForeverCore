@@ -984,6 +984,11 @@ class TC_GAME_API PlayerScript : public ScriptObject
 
         // Called when a dungeon finder proposal is sent to a player
         virtual void OnLfgProposal(Player* player, uint32 proposalId);
+
+        // Called after a player received looted money, once for each group member that got a share. amount is the money
+        // added, in copper. Notify-only. Runs on the world thread, in the loot money opcode. A handler must not kill,
+        // despawn, delete, remove from the world or end combat synchronously; defer that to the next update.
+        virtual void OnLootMoney(Player* player, uint64 amount);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1483,6 +1488,7 @@ class TC_GAME_API ScriptMgr
         bool OnPlayerGroupFinderJoinRequest(Player* member, Player* applicant);
         void OnPlayerGroupFinderSearch(Player* searcher);
         void OnPlayerLfgProposal(Player* player, uint32 proposalId);
+        void OnPlayerLootMoney(Player* player, uint64 amount);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
 
     public: /* AccountScript */
