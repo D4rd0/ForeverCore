@@ -90,6 +90,7 @@ enum BattlegroundTypeId : uint32;
 enum Difficulty : int16;
 enum DuelCompleteType : uint8;
 enum Emote : uint32;
+enum InventoryResult : uint8;
 enum QuestStatus : uint8;
 enum RemoveMethod : uint8;
 enum ShutdownExitCode : uint32;
@@ -994,6 +995,15 @@ class TC_GAME_API PlayerScript : public ScriptObject
         // Called when a dungeon finder proposal is sent to a player
         virtual void OnLfgProposal(Player* player, uint32 proposalId);
 
+        // VETO hook. Default EQUIP_ERR_OK: no change without a script. A refusal makes Player::CanUseItem fail, so the
+        // item cannot be used, equipped or received (also the auction house "usable only" filter, the achievement
+        // criterion and the ammo checks). It is skipped while the player is loading. Runs often, so answer fast and do
+        // not change any state. The group loot need/greed check calls Player::CanRollNeedForItem, not this hook, so a
+        // refusal here does not change loot rolls. It runs on the thread that already runs the check (map or world
+        // thread). A handler must not kill, despawn, delete or remove anything from the world, or end combat
+        // synchronously: defer that to the next update.
+        virtual InventoryResult OnCanUseItem(Player const* player, ItemTemplate const* proto);
+
         // The four hooks below are notifications only and run on the map thread, inside the code path that changes the
         // state they name. A handler must not kill, despawn, delete, remove from the world or end combat synchronously
         // inside them; defer that to the next update. Nothing in the core registers them.
@@ -1607,6 +1617,7 @@ class TC_GAME_API ScriptMgr
         void OnPlayerDiscoverTaxi(Player* player, uint32 taxiNodeId);
         void OnPlayerEmote(Player* player, uint32 emote);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
+        InventoryResult OnPlayerCanUseItem(Player const* player, ItemTemplate const* proto);
         void OnPlayerEnterCombat(Player* player, Unit* enemy);
         void OnPlayerLeaveCombat(Player* player);
         void OnPlayerResurrect(Player* player);
