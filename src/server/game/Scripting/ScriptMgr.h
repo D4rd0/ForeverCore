@@ -984,6 +984,22 @@ class TC_GAME_API PlayerScript : public ScriptObject
 
         // Called when a dungeon finder proposal is sent to a player
         virtual void OnLfgProposal(Player* player, uint32 proposalId);
+
+        // The four hooks below are notifications only and run on the map thread, inside the code path that changes the
+        // state they name. A handler must not kill, despawn, delete, remove from the world or end combat synchronously
+        // inside them; defer that to the next update. Nothing in the core registers them.
+
+        // Called after a player entered combat (map thread). enemy is a unit it is now in combat with; it can be null.
+        virtual void OnEnterCombat(Player* player, Unit* enemy);
+
+        // Called after a player left combat (map thread).
+        virtual void OnLeaveCombat(Player* player);
+
+        // Called after a dead player was brought back to life, health and power restored (map thread).
+        virtual void OnResurrect(Player* player);
+
+        // Called when environmental damage killed the player. type is an EnviromentalDamage value (fall, lava, drowning, ...).
+        virtual void OnEnvironmentalDeath(Player* player, uint8 type);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1484,6 +1500,10 @@ class TC_GAME_API ScriptMgr
         void OnPlayerGroupFinderSearch(Player* searcher);
         void OnPlayerLfgProposal(Player* player, uint32 proposalId);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
+        void OnPlayerEnterCombat(Player* player, Unit* enemy);
+        void OnPlayerLeaveCombat(Player* player);
+        void OnPlayerResurrect(Player* player);
+        void OnPlayerEnvironmentalDeath(Player* player, uint8 type);
 
     public: /* AccountScript */
 

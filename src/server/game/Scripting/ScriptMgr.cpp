@@ -2356,6 +2356,26 @@ void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, Play
     tmpscript->OnResponse(object, player, choice, response, clientIdentifier);
 }
 
+void ScriptMgr::OnPlayerEnterCombat(Player* player, Unit* enemy)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnEnterCombat(player, enemy);
+}
+
+void ScriptMgr::OnPlayerLeaveCombat(Player* player)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnLeaveCombat(player);
+}
+
+void ScriptMgr::OnPlayerResurrect(Player* player)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnResurrect(player);
+}
+
+void ScriptMgr::OnPlayerEnvironmentalDeath(Player* player, uint8 type)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnEnvironmentalDeath(player, type);
+}
+
 // Account
 void ScriptMgr::OnAccountLogin(uint32 accountId)
 {
@@ -3418,6 +3438,22 @@ void PlayerScript::OnGroupFinderSearch(Player* /*searcher*/)
 }
 
 void PlayerScript::OnLfgProposal(Player* /*player*/, uint32 /*proposalId*/)
+{
+}
+
+void PlayerScript::OnEnterCombat(Player* /*player*/, Unit* /*enemy*/)
+{
+}
+
+void PlayerScript::OnLeaveCombat(Player* /*player*/)
+{
+}
+
+void PlayerScript::OnResurrect(Player* /*player*/)
+{
+}
+
+void PlayerScript::OnEnvironmentalDeath(Player* /*player*/, uint8 /*type*/)
 {
 }
 
