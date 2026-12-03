@@ -2546,6 +2546,19 @@ void ScriptMgr::OnGroupMemberRoleSet(Group* group, ObjectGuid setter, ObjectGuid
     FOREACH_SCRIPT(GroupScript)->OnMemberRoleSet(group, setter, target, oldRole, newRole);
 }
 
+void ScriptMgr::OnGroupCreate(Group* group, ObjectGuid leaderGuid)
+{
+    ASSERT(group);
+    FOREACH_SCRIPT(GroupScript)->OnCreate(group, leaderGuid);
+}
+
+void ScriptMgr::OnGroupMemberAccepted(Group* group, Player* player)
+{
+    ASSERT(group);
+    ASSERT(player);
+    FOREACH_SCRIPT(GroupScript)->OnMemberAccepted(group, player);
+}
+
 // Unit
 void ScriptMgr::OnHeal(Unit* healer, Unit* reciever, uint32& gain)
 {
@@ -3648,6 +3661,14 @@ void GroupScript::OnSubgroupChange(Group* /*group*/, ObjectGuid /*guid*/, uint8 
 }
 
 void GroupScript::OnMemberRoleSet(Group* /*group*/, ObjectGuid /*setter*/, ObjectGuid /*target*/, uint8 /*oldRole*/, uint8 /*newRole*/)
+{
+}
+
+void GroupScript::OnCreate(Group* /*group*/, ObjectGuid /*leaderGuid*/)
+{
+}
+
+void GroupScript::OnMemberAccepted(Group* /*group*/, Player* /*player*/)
 {
 }
 

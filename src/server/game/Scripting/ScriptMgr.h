@@ -1151,6 +1151,19 @@ class TC_GAME_API GroupScript : public ScriptObject
         // Called when a player sets a member's party role with CMSG_SET_ROLE (the role menu), after the role is stored.
         // Roles are LfgRoles masks (tank 0x02, healer 0x04, damage 0x08; 0 = no role).
         virtual void OnMemberRoleSet(Group* group, ObjectGuid setter, ObjectGuid target, uint8 oldRole, uint8 newRole);
+
+        // Called after a group was created, its leader added and it was added to the group manager, for every group
+        // (party, battleground, dungeon finder and bot groups too). A script can look the group up by its GUID. Runs on
+        // the thread that already runs that path: the world session update for an accepted party invite, the world
+        // update for a dungeon finder group, the map update for a battleground group. Notify-only: the hook cannot
+        // change the group. A handler must not delete the group, remove its members, despawn units, remove them from
+        // the world or end combat synchronously; defer that work to the next update.
+        virtual void OnCreate(Group* group, ObjectGuid leaderGuid);
+
+        // Called after a player accepted a group invite and was added to the group (world session update). Notify-only:
+        // the player is a member either way. A handler must not delete the group, remove its members, despawn units,
+        // remove them from the world or end combat synchronously; defer that work to the next update.
+        virtual void OnMemberAccepted(Group* group, Player* player);
 };
 
 class TC_GAME_API AreaTriggerEntityScript : public ScriptObject
@@ -1592,6 +1605,8 @@ class TC_GAME_API ScriptMgr
         void OnGroupDisband(Group* group);
         void OnGroupSubgroupChange(Group* group, ObjectGuid guid, uint8 subgroup);
         void OnGroupMemberRoleSet(Group* group, ObjectGuid setter, ObjectGuid target, uint8 oldRole, uint8 newRole);
+        void OnGroupCreate(Group* group, ObjectGuid leaderGuid);
+        void OnGroupMemberAccepted(Group* group, Player* player);
 
     public: /* UnitScript */
 
