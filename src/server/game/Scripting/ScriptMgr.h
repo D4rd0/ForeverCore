@@ -984,6 +984,11 @@ class TC_GAME_API PlayerScript : public ScriptObject
 
         // Called when a dungeon finder proposal is sent to a player
         virtual void OnLfgProposal(Player* player, uint32 proposalId);
+
+        // Called after a player learned a new flight path node. Notify-only. Runs on the thread that already runs the
+        // change (world thread from the taxi opcodes and gossip, map thread from a spell). A handler must not kill,
+        // despawn, delete, remove from the world or end combat synchronously; defer that to the next update.
+        virtual void OnDiscoverTaxi(Player* player, uint32 taxiNodeId);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1483,6 +1488,7 @@ class TC_GAME_API ScriptMgr
         bool OnPlayerGroupFinderJoinRequest(Player* member, Player* applicant);
         void OnPlayerGroupFinderSearch(Player* searcher);
         void OnPlayerLfgProposal(Player* player, uint32 proposalId);
+        void OnPlayerDiscoverTaxi(Player* player, uint32 taxiNodeId);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
 
     public: /* AccountScript */
