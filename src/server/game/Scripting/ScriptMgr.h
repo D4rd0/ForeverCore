@@ -984,6 +984,12 @@ class TC_GAME_API PlayerScript : public ScriptObject
 
         // Called when a dungeon finder proposal is sent to a player
         virtual void OnLfgProposal(Player* player, uint32 proposalId);
+
+        // Called after a skill's stored value changed, with the old and the new value (not while the player loads).
+        // A profession child line reports its own change. Notify-only. Runs on the thread that already runs the change
+        // (map or world thread). A handler must not kill, despawn, delete, remove from the world or end combat
+        // synchronously; defer that to the next update.
+        virtual void OnSkillChange(Player* player, uint32 skillId, uint16 oldValue, uint16 newValue);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1483,6 +1489,7 @@ class TC_GAME_API ScriptMgr
         bool OnPlayerGroupFinderJoinRequest(Player* member, Player* applicant);
         void OnPlayerGroupFinderSearch(Player* searcher);
         void OnPlayerLfgProposal(Player* player, uint32 proposalId);
+        void OnPlayerSkillChange(Player* player, uint32 skillId, uint16 oldValue, uint16 newValue);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
 
     public: /* AccountScript */
