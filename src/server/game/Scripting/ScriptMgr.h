@@ -985,20 +985,20 @@ class TC_GAME_API PlayerScript : public ScriptObject
         // Called when a dungeon finder proposal is sent to a player
         virtual void OnLfgProposal(Player* player, uint32 proposalId);
 
-        // The item notifications below are notify-only and run on the map thread that already runs the code. Nothing
+        // The item notifications below are notify-only and run on the world or map thread that already runs the code. Nothing
         // fires unless a script overrides them, so a player without such a script sees no change. A handler must not kill,
         // despawn or remove anything from the world synchronously, and must not destroy or move the item while the hook
         // runs; do that on the next update instead.
 
-        // Called after an item was put into an equipment slot and its stats applied (map thread). Not while the player loads.
+        // Called after an item was put into an equipment slot and its stats applied (world or map thread). Not while the player loads.
         virtual void OnItemEquip(Player* player, Item* item, uint8 bag, uint8 slot);
 
-        // Called after an item left an equipment slot: moved, swapped or destroyed (map thread). On destroy the item is
+        // Called after an item left an equipment slot: moved, swapped or destroyed (world or map thread). On destroy the item is
         // deleted right after the call; do not keep the pointer.
         virtual void OnItemUnequip(Player* player, Item* item, uint8 bag, uint8 slot);
 
         // Called after a new item, or an item from another owner (trade, mail, guild bank), was stored in the player's
-        // bags or equipped straight from a vendor, quest reward or the character bank (map thread). Not for moves
+        // bags or equipped straight from a vendor, quest reward or the character bank (world or map thread). Not for moves
         // inside the player's own inventory. item is the stack it ended up in.
         virtual void OnItemAdd(Player* player, Item* item);
 };
