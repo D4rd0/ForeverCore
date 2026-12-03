@@ -2066,6 +2066,16 @@ void ScriptMgr::OnAfterReload(std::string_view command)
     FOREACH_SCRIPT(WorldScript)->OnAfterReload(command);
 }
 
+void ScriptMgr::OnGameEventStart(uint16 eventId)
+{
+    FOREACH_SCRIPT(WorldScript)->OnGameEventStart(eventId);
+}
+
+void ScriptMgr::OnGameEventStop(uint16 eventId)
+{
+    FOREACH_SCRIPT(WorldScript)->OnGameEventStop(eventId);
+}
+
 // Achievement
 void ScriptMgr::OnAchievementCompleted(Player* player, AchievementEntry const* achievement)
 {
@@ -2738,6 +2748,14 @@ bool WorldScript::CanCreateBattleground(uint32 /*battlemasterListId*/, uint8 /*b
 }
 
 void WorldScript::OnAfterReload(std::string_view /*command*/)
+{
+}
+
+void WorldScript::OnGameEventStart(uint16 /*eventId*/)
+{
+}
+
+void WorldScript::OnGameEventStop(uint16 /*eventId*/)
 {
 }
 
