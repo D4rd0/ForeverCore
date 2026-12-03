@@ -1067,6 +1067,11 @@ class TC_GAME_API PlayerScript : public ScriptObject
         // (map or world thread). A handler must not kill, despawn, delete, remove from the world or end combat
         // synchronously; defer that to the next update.
         virtual void OnSkillChange(Player* player, uint32 skillId, uint16 oldValue, uint16 newValue);
+
+        // Called after a player in the world learned a new spell (not for spells restored at login). Notify-only. Runs
+        // on the thread that already runs the change (map or world thread). A handler must not kill, despawn, delete,
+        // remove from the world or end combat synchronously; defer that to the next update.
+        virtual void OnLearnSpell(Player* player, uint32 spellId);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1588,6 +1593,7 @@ class TC_GAME_API ScriptMgr
         void OnPlayerQuestAbandon(Player* player, uint32 questId);
         void OnPlayerLearnTalent(Player* player, uint32 talentId, uint32 spellId);
         void OnPlayerSkillChange(Player* player, uint32 skillId, uint16 oldValue, uint16 newValue);
+        void OnPlayerLearnSpell(Player* player, uint32 spellId);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
         void OnPlayerEnterCombat(Player* player, Unit* enemy);
         void OnPlayerLeaveCombat(Player* player);
