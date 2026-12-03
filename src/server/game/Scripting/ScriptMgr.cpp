@@ -1838,6 +1838,9 @@ bool ScriptMgr::OnAreaTrigger(Player* player, AreaTriggerEntry const* trigger, b
     ASSERT(player);
     ASSERT(trigger);
 
+    // Also for triggers without an areatrigger_scripts row: AreaTriggerScript below only knows the trigger's own script.
+    FOREACH_SCRIPT(PlayerScript)->OnAreaTrigger(player, trigger, entered);
+
     GET_SCRIPT_RET(AreaTriggerScript, sObjectMgr->GetAreaTriggerScriptId(trigger->ID), tmpscript, false);
     return entered ? tmpscript->OnTrigger(player, trigger) : tmpscript->OnExit(player, trigger);
 }
@@ -3519,6 +3522,10 @@ void PlayerScript::OnTradeCompleted(Player* /*player*/, Player* /*trader*/)
 
 void PlayerScript::OnMailSent(Player* /*player*/, ObjectGuid /*receiverGuid*/, ObjectGuid /*mailbox*/, std::string const& /*subject*/,
     std::string const& /*body*/, uint64 /*money*/, uint64 /*cod*/, bool /*hasItems*/)
+{
+}
+
+void PlayerScript::OnAreaTrigger(Player* /*player*/, AreaTriggerEntry const* /*trigger*/, bool /*entered*/)
 {
 }
 

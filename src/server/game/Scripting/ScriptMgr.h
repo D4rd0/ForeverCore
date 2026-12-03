@@ -1039,6 +1039,13 @@ class TC_GAME_API PlayerScript : public ScriptObject
         // the world or end combat synchronously; defer that to the next update.
         virtual void OnMailSent(Player* player, ObjectGuid receiverGuid, ObjectGuid mailbox, std::string const& subject,
             std::string const& body, uint64 money, uint64 cod, bool hasItems);
+
+        // Called for every client area trigger a player enters (entered = true) or leaves, after the core's distance and
+        // condition checks and before the trigger's own AreaTriggerScript (world session update). It also fires for
+        // triggers without an areatrigger_scripts row. Notify-only: the core then runs the trigger's script and its own
+        // handling (teleport, rest, quest exploration) unchanged. A handler must not kill, despawn, delete, remove from
+        // the world or end combat synchronously; defer that to the next update.
+        virtual void OnAreaTrigger(Player* player, AreaTriggerEntry const* trigger, bool entered);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
