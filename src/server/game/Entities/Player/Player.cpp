@@ -29764,6 +29764,8 @@ TalentLearnResult Player::LearnTalent(uint32 talentId, int32* spellOnCooldown)
 
     TC_LOG_DEBUG("misc", "Player::LearnTalent: TalentID: {} Spell: {} Group: {}\n", talentId, spellid, GetActiveTalentGroup());
 
+    sScriptMgr->OnPlayerLearnTalent(this, talentId, spellid);
+
     return TALENT_LEARN_OK;
 }
 
