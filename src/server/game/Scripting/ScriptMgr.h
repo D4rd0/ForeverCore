@@ -1061,6 +1061,12 @@ class TC_GAME_API PlayerScript : public ScriptObject
         // thread, in the talent opcode. A handler must not kill, despawn, delete, remove from the world or end combat
         // synchronously; defer that to the next update.
         virtual void OnLearnTalent(Player* player, uint32 talentId, uint32 spellId);
+
+        // Called after a skill's stored value changed, with the old and the new value (not while the player loads).
+        // A profession child line reports its own change. Notify-only. Runs on the thread that already runs the change
+        // (map or world thread). A handler must not kill, despawn, delete, remove from the world or end combat
+        // synchronously; defer that to the next update.
+        virtual void OnSkillChange(Player* player, uint32 skillId, uint16 oldValue, uint16 newValue);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1581,6 +1587,7 @@ class TC_GAME_API ScriptMgr
         void OnPlayerLootMoney(Player* player, uint64 amount);
         void OnPlayerQuestAbandon(Player* player, uint32 questId);
         void OnPlayerLearnTalent(Player* player, uint32 talentId, uint32 spellId);
+        void OnPlayerSkillChange(Player* player, uint32 skillId, uint16 oldValue, uint16 newValue);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
         void OnPlayerEnterCombat(Player* player, Unit* enemy);
         void OnPlayerLeaveCombat(Player* player);

@@ -6396,6 +6396,15 @@ void Player::SetSkill(uint32 id, uint16 step, uint16 newVal, uint16 maxVal)
         }
     }
 
+    // report the stored value at the end, after the child lines were synced
+    uint16 const oldSkillValue = GetPureSkillValue(id);
+    auto notifySkillChange = Trinity::make_unique_ptr_with_deleter(this, [id, oldSkillValue](Player* player)
+    {
+        uint16 const newSkillValue = player->GetPureSkillValue(id);
+        if (newSkillValue != oldSkillValue && !player->GetSession()->PlayerLoading())
+            sScriptMgr->OnPlayerSkillChange(player, id, oldSkillValue, newSkillValue);
+    });
+
     // after the profession itself changed, its child lines are updated to match (see the end of this function)
     auto syncChildren = Trinity::make_unique_ptr_with_deleter(this, [id, classicProfessionChild](Player* player)
     {

@@ -2401,6 +2401,11 @@ void ScriptMgr::OnPlayerLearnTalent(Player* player, uint32 talentId, uint32 spel
     FOREACH_SCRIPT(PlayerScript)->OnLearnTalent(player, talentId, spellId);
 }
 
+void ScriptMgr::OnPlayerSkillChange(Player* player, uint32 skillId, uint16 oldValue, uint16 newValue)
+{
+    FOREACH_SCRIPT(PlayerScript)->OnSkillChange(player, skillId, oldValue, newValue);
+}
+
 void ScriptMgr::OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier)
 {
     ASSERT(choice);
@@ -3566,6 +3571,10 @@ void PlayerScript::OnQuestAbandon(Player* /*player*/, uint32 /*questId*/)
 }
 
 void PlayerScript::OnLearnTalent(Player* /*player*/, uint32 /*talentId*/, uint32 /*spellId*/)
+{
+}
+
+void PlayerScript::OnSkillChange(Player* /*player*/, uint32 /*skillId*/, uint16 /*oldValue*/, uint16 /*newValue*/)
 {
 }
 
