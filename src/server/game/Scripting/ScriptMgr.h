@@ -984,6 +984,11 @@ class TC_GAME_API PlayerScript : public ScriptObject
 
         // Called when a dungeon finder proposal is sent to a player
         virtual void OnLfgProposal(Player* player, uint32 proposalId);
+
+        // Called after a player in the world learned a new spell (not for spells restored at login). Notify-only. Runs
+        // on the thread that already runs the change (map or world thread). A handler must not kill, despawn, delete,
+        // remove from the world or end combat synchronously; defer that to the next update.
+        virtual void OnLearnSpell(Player* player, uint32 spellId);
 };
 
 class TC_GAME_API AccountScript : public ScriptObject
@@ -1483,6 +1488,7 @@ class TC_GAME_API ScriptMgr
         bool OnPlayerGroupFinderJoinRequest(Player* member, Player* applicant);
         void OnPlayerGroupFinderSearch(Player* searcher);
         void OnPlayerLfgProposal(Player* player, uint32 proposalId);
+        void OnPlayerLearnSpell(Player* player, uint32 spellId);
         void OnPlayerChoiceResponse(WorldObject* object, Player* player, PlayerChoice const* choice, PlayerChoiceResponse const* response, uint16 clientIdentifier);
 
     public: /* AccountScript */

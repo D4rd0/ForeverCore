@@ -3605,6 +3605,8 @@ void Player::LearnSpell(uint32 spell_id, bool dependent, int32 fromSkill /*= 0*/
             learnedSpellInfo.TraitDefinitionID = int32(trait->DefinitionId);
         learnedSpells.SuppressMessaging = suppressMessaging;
         SendDirectMessage(learnedSpells.Write());
+
+        sScriptMgr->OnPlayerLearnSpell(this, spell_id);
     }
 
     // learn all disabled higher ranks and required spells (recursive)
