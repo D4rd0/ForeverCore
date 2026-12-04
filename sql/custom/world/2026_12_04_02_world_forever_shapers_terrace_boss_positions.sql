@@ -69,3 +69,11 @@ WHERE `guid` = 48140005 AND `id` = 272561 AND `map` = 3001 AND ABS(`position_x` 
 -- (a standing spawn, MovementType 0). The guard keeps the update to the row that still has the old position.
 UPDATE `creature` SET `position_x` = -5926.861816, `position_y` = -1221.150391, `position_z` = 9.394838, `orientation` = 0.063295
 WHERE `guid` = 48140001 AND `id` = 262081 AND `map` = 3001 AND ABS(`position_x` - (-5933)) < 0.01 AND ABS(`position_y` - (-1183.3)) < 0.01 AND ABS(`position_z` - 9.12) < 0.01;
+
+-- Izha'Rel (253218, spawn 48141082) and Tor'Rel (261811, spawn 48141187): the pair is moved so its midpoint stands at the spot
+-- seen in game (X -5659.914551, Y -1621.429199, Z 41.481712), keeping their original distance and facing (orientation unchanged).
+-- Each guard only applies to the row that still has the old position.
+UPDATE `creature` SET `position_x` = -5661.579551, `position_y` = -1622.149199, `position_z` = 41.321712
+WHERE `guid` = 48141082 AND `id` = 253218 AND `map` = 3001 AND ABS(`position_x` - (-5631.65)) < 0.01 AND ABS(`position_y` - (-1225.24)) < 0.01 AND ABS(`position_z` - 33.516) < 0.01;
+UPDATE `creature` SET `position_x` = -5658.249551, `position_y` = -1620.709199, `position_z` = 41.641712
+WHERE `guid` = 48141187 AND `id` = 261811 AND `map` = 3001 AND ABS(`position_x` - (-5628.32)) < 0.01 AND ABS(`position_y` - (-1223.8)) < 0.01 AND ABS(`position_z` - 33.836) < 0.01;
