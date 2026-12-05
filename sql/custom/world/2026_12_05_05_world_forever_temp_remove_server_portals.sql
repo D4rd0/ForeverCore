@@ -1,10 +1,10 @@
 -- Forever, TEMPORARY: removes the server's blue portal objects (displayId 672, templates 1100000 and 1100001)
--- at the classic dungeon entrances and exits, so the client's own portal can be compared in game. 31 spawns. Revert by running the backup INSERTs in this file.
+-- at the classic dungeon entrances and exits, so the client's own portal can be compared in game. 26 spawns. Revert by running the backup INSERTs in this file.
 -- New Forever portals (templates 620182, 620184, 630766, 617475, 661120) are not touched.
 -- Triggers do not depend on these objects (template 1100001: type 5, no script, no AI).
 -- Revert: run the INSERT statements below (the rows as they were on 2026-12-05).
 -- Sunken Temple entrance (21500008) is not removed; it is moved to the height of its trigger 446 at the end of this file.
-DELETE FROM `gameobject` WHERE `id` IN (1100000, 1100001) AND `guid` IN (301206, 301207, 400649, 400711, 21500001, 21500002, 21500003, 21500004, 21500005, 21500006, 21500007, 21500009, 21500010, 21500011, 21500012, 21500013, 21500014, 21500015, 21500016, 21500017, 21500018, 21500019, 21500020, 21500021, 21500022, 21500023, 21500024, 21500025, 21500026, 21500027, 21500028);
+DELETE FROM `gameobject` WHERE `id` IN (1100000, 1100001) AND `guid` IN (301206, 301207, 400649, 400711, 21500001, 21500002, 21500003, 21500004, 21500005, 21500006, 21500007, 21500009, 21500010, 21500011, 21500012, 21500013, 21500014, 21500015, 21500016, 21500017, 21500018, 21500019, 21500020, 21500021, 21500024, 21500028);
 
 -- Backup of the removed rows:
 -- INSERT INTO `gameobject` VALUES (301206,1100001,0,85,5511,'0',0,0,0,-1,2918.08,-800.555,160.332,3.53649,0,0,-0.98057,0.19617,120,255,1,'',NULL,22996);
@@ -31,12 +31,7 @@ DELETE FROM `gameobject` WHERE `id` IN (1100000, 1100001) AND `guid` IN (301206,
 -- INSERT INTO `gameobject` VALUES (21500019,1100001,1,0,0,'0',0,0,0,-1,1818.4,-4427.26,-10.4478,0,0,0,0,1,120,255,1,'',NULL,0);
 -- INSERT INTO `gameobject` VALUES (21500020,1100001,1,0,0,'0',0,0,0,-1,-1484.07,2617.57,75.7144,0,0,0,0,1,120,255,1,'',NULL,0);
 -- INSERT INTO `gameobject` VALUES (21500021,1100001,1,0,0,'0',0,0,0,-1,-1181.98,2861.95,85.2581,0,0,0,0,1,120,255,1,'',NULL,0);
--- INSERT INTO `gameobject` VALUES (21500022,1100001,1,0,0,'0',0,0,0,-1,-3730.48,933.975,160.973,0,0,0,0,1,120,255,1,'',NULL,0);
--- INSERT INTO `gameobject` VALUES (21500023,1100001,1,0,0,'0',0,0,0,-1,-3981.58,771.193,160.962,0,0,0,0,1,120,255,1,'',NULL,0);
 -- INSERT INTO `gameobject` VALUES (21500024,1100001,1,0,0,'0',0,0,0,-1,-4028.21,123.966,26.8109,0,0,0,0,1,120,255,1,'',NULL,0);
--- INSERT INTO `gameobject` VALUES (21500025,1100001,1,0,0,'0',0,0,0,-1,-3837.79,1250.23,160.223,0,0,0,0,1,120,255,1,'',NULL,0);
--- INSERT INTO `gameobject` VALUES (21500026,1100001,1,0,0,'0',0,0,0,-1,-3741.96,1249.18,160.217,0,0,0,0,1,120,255,1,'',NULL,0);
--- INSERT INTO `gameobject` VALUES (21500027,1100001,1,0,0,'0',0,0,0,-1,-3520.65,1068.72,161.128,0,0,0,0,1,120,255,1,'',NULL,0);
 -- INSERT INTO `gameobject` VALUES (21500028,1100001,1,0,0,'0',0,0,0,-1,-4768.61,-3752.11,51.9317,0,0,0,0,1,120,255,1,'',NULL,0);
 
 -- Sunken Temple entrance (21500008) is kept at the height of its trigger 446 (sphere (-10162.7, -3998.65, -107.978), radius 11).
