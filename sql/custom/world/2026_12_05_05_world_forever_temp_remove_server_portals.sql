@@ -1,15 +1,14 @@
 -- Forever, TEMPORARY: removes the server's blue portal objects (displayId 672, templates 1100000 and 1100001)
--- at the classic dungeon entrances and exits, so the client's own portal can be compared in game. 24 spawns. Revert by running the backup INSERTs in this file.
+-- at the classic dungeon entrances and exits, so the client's own portal can be compared in game. 23 spawns. Revert by running the backup INSERTs in this file.
 -- New Forever portals (templates 620182, 620184, 630766, 617475, 661120) are not touched.
 -- Triggers do not depend on these objects (template 1100001: type 5, no script, no AI).
 -- Revert: run the INSERT statements below (the rows as they were on 2026-12-05).
 -- Sunken Temple entrance (21500008) is not removed.
-DELETE FROM `gameobject` WHERE `id` IN (1100000, 1100001) AND `guid` IN (301206, 301207, 400649, 21500001, 21500002, 21500003, 21500004, 21500005, 21500006, 21500007, 21500009, 21500010, 21500011, 21500012, 21500013, 21500014, 21500015, 21500016, 21500017, 21500018, 21500019, 21500020, 21500021, 21500024);
+DELETE FROM `gameobject` WHERE `id` IN (1100000, 1100001) AND `guid` IN (301206, 301207, 21500001, 21500002, 21500003, 21500004, 21500005, 21500006, 21500007, 21500009, 21500010, 21500011, 21500012, 21500013, 21500014, 21500015, 21500016, 21500017, 21500018, 21500019, 21500020, 21500021, 21500024);
 
 -- Backup of the removed rows:
 -- INSERT INTO `gameobject` VALUES (301206,1100001,0,85,5511,'0',0,0,0,-1,2918.08,-800.555,160.332,3.53649,0,0,-0.98057,0.19617,120,255,1,'',NULL,22996);
 -- INSERT INTO `gameobject` VALUES (301207,1100001,0,85,5511,'0',0,0,0,-1,2866.04,-822.257,160.332,0.406721,0,0,0.201962,0.979393,120,255,1,'',NULL,22996);
--- INSERT INTO `gameobject` VALUES (400649,1100001,0,28,2297,'0',0,0,0,-1,1278.41,-2550.98,87.8072,3.61914,0,0,-0.971629,0.23651,120,255,1,'',NULL,60822);
 -- INSERT INTO `gameobject` VALUES (21500001,1100001,0,0,0,'0',0,0,0,-1,-8761.85,848.557,87.8052,0,0,0,0,1,120,255,1,'',NULL,0);
 -- INSERT INTO `gameobject` VALUES (21500002,1100001,1,0,0,'0',0,0,0,-1,-753.596,-2212.78,20.0403,0,0,0,0,1,120,255,1,'',NULL,0);
 -- INSERT INTO `gameobject` VALUES (21500003,1100001,1,0,0,'0',0,0,0,-1,-4456.7,-1655.99,84.6095,0,0,0,0,1,120,255,1,'',NULL,0);
