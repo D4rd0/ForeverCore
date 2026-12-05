@@ -13,4 +13,4 @@ INSERT INTO `areatrigger_template_actions` (`AreaTriggerId`, `IsCustom`, `Action
 (332, 1, 2, 1104131, 5);
 
 INSERT INTO `areatrigger` (`SpawnId`, `AreaTriggerCreatePropertiesId`, `IsCustom`, `MapId`, `SpawnDifficulties`, `PosX`, `PosY`, `PosZ`, `Orientation`, `PhaseUseFlags`, `PhaseId`, `PhaseGroup`, `ScriptName`, `Comment`, `VerifiedBuild`) VALUES
-(42, 332, 1, 2959, '0', 376.937408, 524.673157, 42.086868, 0, 1, 0, 0, '', 'City of Dalaran - sewer exit to the Sewer Grate (1104131), flat trigger at the gps point in game', 0);
+(42, 332, 1, 2959, '1,201', 376.937408, 524.673157, 42.086868, 0, 1, 0, 0, '', 'City of Dalaran - sewer exit to the Sewer Grate (1104131), flat trigger at the gps point in game', 0);

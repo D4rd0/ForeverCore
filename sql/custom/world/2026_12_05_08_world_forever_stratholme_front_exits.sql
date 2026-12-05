@@ -20,5 +20,5 @@ INSERT INTO `areatrigger_template_actions` (`AreaTriggerId`, `IsCustom`, `Action
 (331, 1, 2, 3963, 5);
 
 INSERT INTO `areatrigger` (`SpawnId`, `AreaTriggerCreatePropertiesId`, `IsCustom`, `MapId`, `SpawnDifficulties`, `PosX`, `PosY`, `PosZ`, `Orientation`, `PhaseUseFlags`, `PhaseId`, `PhaseGroup`, `ScriptName`, `Comment`, `VerifiedBuild`) VALUES
-(40, 330, 1, 329, '0', 3392.518066, -3396.645264, 143.083344, 0, 1, 0, 0, '', 'Stratholme - front right exit (6210), flat trigger at the gps point in game', 0),
-(41, 331, 1, 329, '0', 3392.913086, -3362.071533, 142.802948, 0, 1, 0, 0, '', 'Stratholme - front left exit (6211), flat trigger at the gps point in game', 0);
+(40, 330, 1, 329, '1,201', 3392.518066, -3396.645264, 143.083344, 0, 1, 0, 0, '', 'Stratholme - front right exit (6210), flat trigger at the gps point in game', 0),
+(41, 331, 1, 329, '1,201', 3392.913086, -3362.071533, 142.802948, 0, 1, 0, 0, '', 'Stratholme - front left exit (6211), flat trigger at the gps point in game', 0);
