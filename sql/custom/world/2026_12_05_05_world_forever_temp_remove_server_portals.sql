@@ -3,7 +3,7 @@
 -- New Forever portals (templates 620182, 620184, 630766, 617475, 661120) are not touched.
 -- Triggers do not depend on these objects (template 1100001: type 5, no script, no AI).
 -- Revert: run the INSERT statements below (the rows as they were on 2026-12-05).
--- Sunken Temple entrance (21500008) is not removed; it is moved to the height of its trigger 446 at the end of this file.
+-- Sunken Temple entrance (21500008) is not removed.
 DELETE FROM `gameobject` WHERE `id` IN (1100000, 1100001) AND `guid` IN (301206, 301207, 400649, 400711, 21500001, 21500002, 21500003, 21500004, 21500005, 21500006, 21500007, 21500009, 21500010, 21500011, 21500012, 21500013, 21500014, 21500015, 21500016, 21500017, 21500018, 21500019, 21500020, 21500021, 21500024, 21500028);
 
 -- Backup of the removed rows:
@@ -33,6 +33,3 @@ DELETE FROM `gameobject` WHERE `id` IN (1100000, 1100001) AND `guid` IN (301206,
 -- INSERT INTO `gameobject` VALUES (21500021,1100001,1,0,0,'0',0,0,0,-1,-1181.98,2861.95,85.2581,0,0,0,0,1,120,255,1,'',NULL,0);
 -- INSERT INTO `gameobject` VALUES (21500024,1100001,1,0,0,'0',0,0,0,-1,-4028.21,123.966,26.8109,0,0,0,0,1,120,255,1,'',NULL,0);
 -- INSERT INTO `gameobject` VALUES (21500028,1100001,1,0,0,'0',0,0,0,-1,-4768.61,-3752.11,51.9317,0,0,0,0,1,120,255,1,'',NULL,0);
-
--- Sunken Temple entrance (21500008) is kept at the height of its trigger 446 (sphere (-10162.7, -3998.65, -107.978), radius 11).
-UPDATE `gameobject` SET `position_z` = -107.978 WHERE `guid` = 21500008 AND `id` = 1100001;
