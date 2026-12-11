@@ -15567,6 +15567,14 @@ void Player::PrepareGossipMenu(WorldObject* source, uint32 menuId, bool showQues
                 canTalk = false;
         }
 
+        // Classic 1.60 legacy talents: class trainers of the player's class reset the Legacy trees for a gold price
+        if (IsClassicLegacyResetGossipOption(gossipMenuItem.GossipOptionID))
+        {
+            Creature* creature = source->ToCreature();
+            if (!creature || !creature->CanResetTalents(this))
+                canTalk = false;
+        }
+
         if (canTalk)
             PlayerTalkClass->GetGossipMenu().AddMenuItem(gossipMenuItem, gossipMenuItem.MenuID, gossipMenuItem.OrderIndex);
     }
@@ -15687,6 +15695,13 @@ void Player::OnGossipSelect(WorldObject* source, int32 gossipOptionId, uint32 me
             {
                 PlayerTalkClass->SendCloseGossip();
                 UntrainClassicPet(cost);
+            }
+            else if (IsClassicLegacyResetGossipOption(gossipOptionId))
+            {
+                PlayerTalkClass->SendCloseGossip();
+                Creature* creature = source->ToCreature();
+                if (!creature || !creature->CanResetTalents(this) || !ResetClassicLegacyTalents(cost))
+                    return;                                 // not charged
             }
             else if (optionSpellId)
             {
@@ -30582,6 +30597,44 @@ UF::TraitConfig const* Player::GetClassicSpecGroupConfig(bool secondary) const
 bool Player::IsClassicDualSpecGossipOption(int32 gossipOptionId)
 {
     return gossipOptionId >= 95000000 && gossipOptionId < 96000000;
+}
+
+// Classic 1.60 legacy talents: the Legacy trees (generic trait configs of trait system 45) lose the ranks bought in them, as the
+// class talents do (ResetTalents). The ranks the trees grant stay. Nothing is charged when no legacy rank was bought.
+bool Player::IsClassicLegacyResetGossipOption(int32 gossipOptionId)
+{
+    return gossipOptionId >= 97000000 && gossipOptionId < 98000000;
+}
+
+bool Player::ResetClassicLegacyTalents(int64 cost)
+{
+    static constexpr int32 LegacyTraitSystemID = 45;   // Legacy trees 1187 Professions, 1188 Adventure, 1189 Progression
+
+    std::vector<WorldPackets::Traits::TraitConfig> resets;
+    for (auto const& [_, config] : m_activePlayerData->TraitConfigs)
+    {
+        if (static_cast<TraitConfigType>(*config.Type) != TraitConfigType::Generic || config.TraitSystemID != LegacyTraitSystemID)
+            continue;
+
+        WorldPackets::Traits::TraitConfig resetConfig(config);
+        if (!std::ranges::any_of(resetConfig.Entries, [](WorldPackets::Traits::TraitEntry const& entry) { return entry.Rank > 0; }))
+            continue;
+
+        std::erase_if(resetConfig.Entries, [](WorldPackets::Traits::TraitEntry const& entry) { return entry.GrantedRanks == 0; });
+        for (WorldPackets::Traits::TraitEntry& entry : resetConfig.Entries)
+            entry.Rank = 0;
+        resets.push_back(std::move(resetConfig));
+    }
+
+    if (resets.empty() || !HasEnoughMoney(cost))
+        return false;
+
+    ModifyMoney(-cost);
+    for (WorldPackets::Traits::TraitConfig& resetConfig : resets)
+        UpdateTraitConfig(std::move(resetConfig), 0, false);
+
+    SendTalentsInfoData();
+    return true;
 }
 
 // Classic 1.60 pet trainers: "I wish to untrain my pet." removes the spells pet trainers taught the current pet, which gives back

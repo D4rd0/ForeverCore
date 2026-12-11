@@ -2107,6 +2107,8 @@ class TC_GAME_API Player final : public Unit, public GridObject<Player>
         bool PurchaseClassicDualSpec();
         bool UntrainClassicPet(int64 cost);
         static bool IsClassicDualSpecGossipOption(int32 gossipOptionId);
+        static bool IsClassicLegacyResetGossipOption(int32 gossipOptionId);
+        bool ResetClassicLegacyTalents(int64 cost);
         TalentLearnResult LearnTalent(uint32 talentId, int32* spellOnCooldown);
         bool AddTalent(TalentEntry const* talent, uint8 spec, bool learning);
         bool HasTalent(uint32 spell_id, uint8 spec) const;
