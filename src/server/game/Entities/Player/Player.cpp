@@ -15696,13 +15696,6 @@ void Player::OnGossipSelect(WorldObject* source, int32 gossipOptionId, uint32 me
                 PlayerTalkClass->SendCloseGossip();
                 UntrainClassicPet(cost);
             }
-            else if (IsClassicLegacyResetGossipOption(gossipOptionId))
-            {
-                PlayerTalkClass->SendCloseGossip();
-                Creature* creature = source->ToCreature();
-                if (!creature || !creature->CanResetTalents(this) || !ResetClassicLegacyTalents(cost))
-                    return;                                 // not charged
-            }
             else if (optionSpellId)
             {
                 // Options that hand out an item (quest reports and the like) carry the spell that makes it. Only spells
@@ -15778,6 +15771,15 @@ void Player::OnGossipSelect(WorldObject* source, int32 gossipOptionId, uint32 me
             GetSession()->SendAuctionHello(guid, source->ToCreature());
             break;
         case GossipOptionNpc::TalentMaster:
+            if (IsClassicLegacyResetGossipOption(gossipOptionId))
+            {
+                // Classic 1.60 legacy talents: the gold box is the confirmation, the reset is charged here
+                PlayerTalkClass->SendCloseGossip();
+                Creature* creature = source->ToCreature();
+                if (!creature || !creature->CanResetTalents(this) || !ResetClassicLegacyTalents(cost))
+                    return;                                 // not charged
+                break;
+            }
             PlayerTalkClass->SendCloseGossip();
             SendRespecWipeConfirm(guid, GetNextResetTalentsCost(), SPEC_RESET_TALENTS);
             break;
